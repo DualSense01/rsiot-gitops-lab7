@@ -1,3 +1,4 @@
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -36,7 +37,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
         - name: rules
-          image: ghcr.io/dualsense01/rules:31c4b4c50461487ee1cea65a2684faae1e94c77b
+          image: ghcr.io/dualsense01/rules:b96aeae7bfd4f9e7fda00cbccd3be974e17d4947
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
@@ -118,4 +119,3 @@ spec:
             readOnlyRootFilesystem: true
             capabilities:
               drop: ["ALL"]
-
