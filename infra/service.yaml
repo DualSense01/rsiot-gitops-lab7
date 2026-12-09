@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: app35
+  namespace: web35
+  labels:
+    org.bstu.student.id: "230240"
+    org.bstu.variant: "35"
+    org.bstu.course: RSIOT
+    org.bstu.student.slug: 230240-v35
+spec:
+  type: NodePort
+  selector:
+    app: app35
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8013
+      nodePort: 30135

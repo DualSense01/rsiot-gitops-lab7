@@ -1,0 +1,120 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app35
+  namespace: web35
+  labels:
+    app: app35
+    org.bstu.student.id: "230240"
+    org.bstu.variant: "35"
+    org.bstu.course: RSIOT
+    org.bstu.student.slug: 230240-v35
+  annotations:
+    org.bstu.github: DualSense01
+spec:
+  replicas: 2
+  revisionHistoryLimit: 5
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: app35
+  template:
+    metadata:
+      labels:
+        app: app35
+        org.bstu.student.id: "230240"
+        org.bstu.variant: "35"
+        org.bstu.course: RSIOT
+        org.bstu.student.slug: 230240-v35
+      annotations:
+        org.bstu.github: DualSense01
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: web
+          image: smarthome-app:0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8013
+          env:
+            - name: PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: app35-config
+                  key: PORT
+            - name: ALERT_THRESHOLD_C
+              valueFrom:
+                configMapKeyRef:
+                  name: app35-config
+                  key: ALERT_THRESHOLD_C
+            - name: DB_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: app35-config
+                  key: DB_HOST
+            - name: DB_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: app35-config
+                  key: DB_PORT
+            - name: DB_NAME
+              valueFrom:
+                configMapKeyRef:
+                  name: app35-config
+                  key: DB_NAME
+            - name: DB_USER
+              valueFrom:
+                configMapKeyRef:
+                  name: app35-config
+                  key: DB_USER
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: app35-secret
+                  key: DB_PASSWORD
+            - name: STU_ID
+              value: "230240"
+            - name: STU_VARIANT
+              value: "35"
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: 8013
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: 8013
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3
+          startupProbe:
+            httpGet:
+              path: /health/live
+              port: 8013
+            periodSeconds: 2
+            failureThreshold: 30
+          resources:
+            requests:
+              cpu: 150m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]

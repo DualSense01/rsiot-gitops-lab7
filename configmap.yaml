@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: rules-config
+  namespace: gitops35
+  labels:
+    org.bstu.student.id: "230240"
+    org.bstu.variant: "35"
+    org.bstu.course: RSIOT
+    org.bstu.slug: 230240-v35
+data:
+  ALERT_THRESHOLD_C: "28"
+  DB_HOST: "postgres"
+  DB_PORT: "5432"
+  DB_NAME: "smarthome"
+  DB_USER: "smarthome"
+  PORT: "8115"

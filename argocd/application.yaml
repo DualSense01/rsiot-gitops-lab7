@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: rules
+  namespace: argocd
+  labels:
+    org.bstu.course: RSIOT
+    org.bstu.variant: "35"
+    org.bstu.slug: 230240-v35
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/DualSense01/rsiot-gitops-lab7.git   # TODO: URL рабочего репозитория
+    targetRevision: main
+    path: infra
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: gitops35
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
