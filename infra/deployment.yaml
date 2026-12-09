@@ -36,7 +36,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
         - name: rules
-          image: ghcr.io/dualsense01/rules:initial
+          image: ghcr.io/dualsense01/rules:b96aeae7bfd4f9e7fda00cbccd3be974e17d4947
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
