@@ -5,8 +5,8 @@ on:
     paths: [app/**]
 
 permissions:
-  contents: write   # коммит бампа тега
-  packages: write   # push в GHCR
+  contents: write
+  packages: write
 
 jobs:
   build-push-bump:
@@ -17,8 +17,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: pip
-          cache-dependency-path: app/requirements-dev.txt
 
       - name: Tests
         working-directory: app

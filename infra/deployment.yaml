@@ -1,18 +1,18 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: app35
-  namespace: web35
+  name: rules
+  namespace: gitops35
   labels:
-    app: app35
+    app: rules
     org.bstu.student.id: "230240"
     org.bstu.variant: "35"
     org.bstu.course: RSIOT
-    org.bstu.student.slug: 230240-v35
+    org.bstu.slug: 230240-v35
   annotations:
     org.bstu.github: DualSense01
 spec:
-  replicas: 2
+  replicas: 3
   revisionHistoryLimit: 5
   strategy:
     type: RollingUpdate
@@ -21,61 +21,61 @@ spec:
       maxSurge: 1
   selector:
     matchLabels:
-      app: app35
+      app: rules
   template:
     metadata:
       labels:
-        app: app35
+        app: rules
         org.bstu.student.id: "230240"
         org.bstu.variant: "35"
         org.bstu.course: RSIOT
-        org.bstu.student.slug: 230240-v35
+        org.bstu.slug: 230240-v35
       annotations:
         org.bstu.github: DualSense01
     spec:
       terminationGracePeriodSeconds: 30
       containers:
-        - name: web
-          image: smarthome-app:0.1.0
+        - name: rules
+          image: ghcr.io/dualsense01/rules:initial
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
-              containerPort: 8013
+              containerPort: 8115
           env:
             - name: PORT
               valueFrom:
                 configMapKeyRef:
-                  name: app35-config
+                  name: rules-config
                   key: PORT
             - name: ALERT_THRESHOLD_C
               valueFrom:
                 configMapKeyRef:
-                  name: app35-config
+                  name: rules-config
                   key: ALERT_THRESHOLD_C
             - name: DB_HOST
               valueFrom:
                 configMapKeyRef:
-                  name: app35-config
+                  name: rules-config
                   key: DB_HOST
             - name: DB_PORT
               valueFrom:
                 configMapKeyRef:
-                  name: app35-config
+                  name: rules-config
                   key: DB_PORT
             - name: DB_NAME
               valueFrom:
                 configMapKeyRef:
-                  name: app35-config
+                  name: rules-config
                   key: DB_NAME
             - name: DB_USER
               valueFrom:
                 configMapKeyRef:
-                  name: app35-config
+                  name: rules-config
                   key: DB_USER
             - name: DB_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: app35-secret
+                  name: rules-secret
                   key: DB_PASSWORD
             - name: STU_ID
               value: "230240"
@@ -84,7 +84,7 @@ spec:
           readinessProbe:
             httpGet:
               path: /health/ready
-              port: 8013
+              port: 8115
             initialDelaySeconds: 5
             periodSeconds: 5
             timeoutSeconds: 2
@@ -92,7 +92,7 @@ spec:
           livenessProbe:
             httpGet:
               path: /health/live
-              port: 8013
+              port: 8115
             initialDelaySeconds: 10
             periodSeconds: 10
             timeoutSeconds: 2
@@ -100,7 +100,7 @@ spec:
           startupProbe:
             httpGet:
               path: /health/live
-              port: 8013
+              port: 8115
             periodSeconds: 2
             failureThreshold: 30
           resources:

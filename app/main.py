@@ -1,8 +1,8 @@
 import asyncio
+import json
 import logging
 import os
 from contextlib import asynccontextmanager
-import json
 
 import asyncpg
 from fastapi import FastAPI, HTTPException
